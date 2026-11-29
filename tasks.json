@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T17:45:00+02:00",
+  "updated": "2026-11-29T17:55:00+02:00",
   "tasks": [
     {
       "id": "no3",
@@ -104,13 +104,6 @@
       "note": "23 Nov: fans need a button press after power-on · test memory: switch on, unplug, replug"
     },
     {
-      "id": "uv",
-      "title": "Lights Stage 2 (add white)",
-      "kind": "once",
-      "due": "2026-11-29",
-      "note": "Stage 1 set 25 Nov · only if corals open normally at peak · morning A5, peak A10"
-    },
-    {
       "id": "carbon",
       "title": "Change Reef Spec carbon",
       "kind": "once",
@@ -124,6 +117,13 @@
       "param": "mg",
       "after": "2026-11-29",
       "note": "29 Nov: 1290 · 8.5 mL = +1 ppm · to 1350 ≈ 510 mL, split over 2 days"
+    },
+    {
+      "id": "light3",
+      "title": "Lights Stage 3",
+      "kind": "once",
+      "due": "2026-12-03",
+      "note": "Stage 2 set 29 Nov 17:50 · only if corals open normally at peak · dawn B15 D10 · morning B35 D20 A10 · peak B55 D30 A15"
     }
   ]
 }
