@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Copy recent readings from wc/series.py into latest.json -> "series" (for the phone widgets).
+"""Copy recent readings from tools/series.py into latest.json -> "series" (for the phone widgets).
 Run after every new reading:  python3 sync_series.py"""
 import json, re, sys
-SRC = "/home/claude/wc/series.py"; DST = "/home/claude/reef-status/latest.json"
+import os
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(ROOT, "tools", "series.py"); DST = os.path.join(ROOT, "latest.json")
 KEEP = {"no3": 16, "po4": 16, "alk": 12, "ca": 10, "mg": 10, "temp": 14}
 ser = {k: [] for k in KEEP}
 for line in open(SRC):
