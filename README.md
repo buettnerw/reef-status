@@ -33,3 +33,4 @@ Data: `series` (recent tests, filled by `sync_series.py`) and `dose.kno3` (last 
 - `tools/series.py` – test history (one line per test time); `parse()` returns it per parameter.
 - `tools/build_orb.py` – rebuilds `orb/index.html` from `tools/orb_template.html` + `series.py`.
 - `tools/lights.py` – light ramp-up plan generator.
+- `tools/cockpit.py` – two-page Reef Test Cockpit PDF from `series.py` (run: `python3 tools/cockpit.py`).
