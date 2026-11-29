@@ -24,7 +24,7 @@ NOTE = ("New lighter schedule from Mon 30 Nov: NO3 Mon/Wed/Sat (fixed 8 mL KNO3 
 # key, name, unit, target lo/hi, warning lo/hi, decimals, retest every n days, kit, swatches [(value, colour)]
 P = [
  ("temp", "Temperature", "°C", 24.8, 26.5, 24.0, 27.5, 1, 1, "Thermometer", []),
- ("sal", "Salinity", "ppt", 34.5, 35.5, 34.0, 36.0, 1, 7, "Refractometer (35 ppt = SG 1.026)", []),
+ ("sal", "Salinity", "SG", 1.025, 1.027, 1.024, 1.028, 3, 7, "Refractometer", []),
  ("alk", "Alkalinity", "dKH", 8.5, 11.0, 8.0, 12.0, 1, 4, "Salifert KH Profi", []),
  ("ca", "Calcium", "ppm", 400, 450, 380, 470, 0, 14, "NT Labs", []),
  ("mg", "Magnesium", "ppm", 1300, 1450, 1250, 1500, 0, 14, "NT Labs", []),
