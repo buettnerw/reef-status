@@ -111,12 +111,12 @@
     },
     {
       "id": "mg-fix",
-      "title": "Retest Mg, dose Foundation C if <1300",
+      "title": "Retest Mg, dose Seachem Mg if <1300",
       "kind": "once",
       "due": "2026-11-30",
       "param": "mg",
       "after": "2026-11-29",
-      "note": "29 Nov: 1290 · 8.5 mL = +1 ppm · to 1350 ≈ 510 mL, split over 2 days"
+      "note": "29 Nov: 1290 · Seachem powder 10.6 g = +1 ppm · to 1350 ≈ 640 g: ~215 g/day × 3, max 265 g/day · dissolve in sump water"
     },
     {
       "id": "light3",
