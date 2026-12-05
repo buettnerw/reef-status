@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T20:25:00+02:00",
+  "updated": "2026-12-05T15:35:00+02:00",
   "tasks": [
     {
       "id": "no3",
@@ -14,8 +14,8 @@
       "title": "Dose KNO3",
       "kind": "every",
       "days": 1,
-      "last": "2026-12-03",
-      "note": "3 Dec: NO3 ~4.5, 4 mL at 20:25 · target 4: ≤2.5→20, ~3→14, ~3.5→11, ~4→8, ~4.5→4, 5+→0"
+      "last": "2026-12-05",
+      "note": "5 Dec: NO3 5 → 0 mL · target 4: ≤2.5→20, ~3→14, ~3.5→11, ~4→8, ~4.5→4, 5+→0"
     },
     {
       "id": "temp",
@@ -70,7 +70,7 @@
       "title": "90 L water change",
       "kind": "weekly",
       "weekday": 6,
-      "note": "3.1 kg Ocean Knight · test PO4, NO3, KH, salinity first · last done Sat 28 Nov"
+      "note": "3.1 kg Ocean Knight · moved to Sun 6 Dec (tests done Sat 5 Dec) · then KNO3 · no light change that day"
     },
     {
       "id": "cu",
