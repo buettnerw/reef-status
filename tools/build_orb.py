@@ -21,6 +21,7 @@ EVENTS = [
     ("2026-11-25T15:40", "Lights Stage 1: UV added"),
     ("2026-11-28T18:30", "Saturday water change"),
     ("2026-11-29T17:50", "Lights Stage 2: white added"),
+    ("2026-12-07T11:30", "White channel turned off again"),
 ]
 ser = {k: sorted([ms(t), v, 1 if gt else 0] for t, v, gt in pts) for k, pts in parse().items()}
 data = {"series": ser, "events": [{"t": ms(t), "txt": x} for t, x in EVENTS]}
