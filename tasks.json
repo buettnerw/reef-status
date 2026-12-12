@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T21:50:00+02:00",
+  "updated": "2026-12-12T13:30:00+02:00",
   "tasks": [
     {
       "id": "no3",
@@ -15,7 +15,14 @@
       "kind": "every",
       "days": 1,
       "last": "2026-12-06",
-      "note": "6 Dec: NO3 5.5 → 0 mL · target 4: ≤2.5→20, ~3→14, ~3.5→11, ~4→8, ~4.5→4, 5+→0"
+      "note": "11 Dec: NO3 10 → 0 mL · target 4: ≤2.5→20, ~3→14, ~3.5→11, ~4→8, ~4.5→4, 5+→0"
+    },
+    {
+      "id": "mg-dose",
+      "title": "Dose 85 mL Mg (Red Sea)",
+      "kind": "every",
+      "days": 1,
+      "note": "7 days from 12 Dec · test Mg day 4 · stop at 1350"
     },
     {
       "id": "temp",
@@ -70,7 +77,7 @@
       "title": "90 L water change",
       "kind": "weekly",
       "weekday": 6,
-      "note": "3.1 kg Ocean Knight · moved to Sun 6 Dec (tests done Sat 5 Dec) · then KNO3 · no light change that day"
+      "note": "90 L · Aquaforest Reef Salt+ · last done 11 Dec · no light change that day"
     },
     {
       "id": "cu",
