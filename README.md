@@ -34,3 +34,7 @@ Data: `series` (recent tests, filled by `sync_series.py`) and `dose.kno3` (last 
 - `tools/build_orb.py` – rebuilds `orb/index.html` from `tools/orb_template.html` + `series.py`.
 - `tools/lights.py` – light ramp-up plan generator.
 - `tools/cockpit.py` – two-page Reef Test Cockpit PDF from `series.py` (run: `python3 tools/cockpit.py`).
+
+## Documents
+
+- [Light ramp-up plan (PDF)](https://buettnerw.github.io/reef-status/docs/Light-Rampup-Plan.pdf): 6 stages for the 2× Zetlight Qmaven II.
