@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Moquini house tour</title>
+<meta name="claude:search" content="A 360-degree look-around tour of a concept concrete and glass beach house. The viewer drags to look around, pinches to zoom and taps a marker or the small floor plan to move between twenty-two spots, from the front garden through the hall, studio, garage, cinema room, bedrooms, bathrooms and lounges to the sea balcony, braai terrace and pool. Full-screen pictures with a sea view. Also called a virtual tour, panorama viewer or walkthrough.">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff;--glass:rgba(22,30,34,.72);--sun:#ffb27a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#26343a;color:var(--ink);font:500 16px/1.4 Figtree,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,#view:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#view.drag{cursor:grabbing}
+#veil{position:fixed;inset:0;background:#26343a;transition:opacity .35s;pointer-events:none}
+#marks button{position:fixed;left:0;top:0;min-height:48px;padding:6px 18px 6px 8px;border-radius:26px;background:var(--glass);display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap;will-change:transform;touch-action:none}
+#marks i{width:34px;height:34px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
+#marks svg{width:18px;height:18px}
+header{position:fixed;left:max(14px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));padding:10px 16px;border-radius:14px;background:var(--glass);pointer-events:none}
+h1{font-size:20px;line-height:1.15;margin:0;font-weight:700}
+header p{margin:2px 0 0;font-size:14px}
+#plan{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:166px;padding:8px;border-radius:14px;background:var(--glass)}
+#plan svg{display:block;width:100%;height:160px;cursor:pointer}
+#plan div{display:flex;gap:4px;margin-top:8px}
+#plan button{flex:1 1 auto;min-height:44px;padding:0 4px;border-radius:9px;background:rgba(255,255,255,.12);font-size:14px;font-weight:700}
+#plan button[aria-pressed=true]{background:#fff;color:#26343a}
+@media(max-height:480px){#plan svg{height:120px}}
+#acts{display:grid;gap:8px;justify-items:start;position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));}
+#acts button{min-height:48px;padding:0 18px;border-radius:24px;background:var(--glass);font-weight:700}
+#load{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(280px,76vw);text-align:center}
+#load div{height:6px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:12px}
+#load b{display:block;height:100%;width:0;background:var(--sun)}
+#hint{position:fixed;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 246px);transform:translateX(-50%);padding:10px 18px;border-radius:22px;background:var(--glass);white-space:nowrap;transition:opacity .5s;pointer-events:none}
+[hidden]{display:none!important}
+</style></head><body>
+<canvas id="view" tabindex="0" aria-label="360 degree view. Drag or use the arrow keys to look around."></canvas>
+<div id="marks"></div>
+<div id="veil"></div>
+<header><h1 id="name">Front garden</h1><p id="where">Ground floor</p></header>
+<div id="acts"><button id="hide" aria-expanded="true" aria-controls="plan">Hide plan</button><button id="sea">Face the sea</button></div>
+<nav id="plan" aria-label="Floor plan"></nav>
+<div id="hint" hidden>Drag to look around</div>
+<div id="load" role="status"><span id="ltxt">Loading the front garden</span><div><b id="bar"></b></div></div>
+<script>
+{
+// Positions in metres on the house plan: x from the west wall, y from the front edge of the sea balcony.
+// Heading 0 faces the sea; positive headings turn right.
+// floor: g ground, f first, t top. Each link is [spot, where its marker sits (x, y), marker height in degrees, stairs up or down].
+const SPOTS={
+  arrive:{name:'Front garden',floor:'g',x:4.6,y:-5.4,yaw:158,to:[['hall',1.9,2.4],['studio',5.3,1.4],['garage',9.4,1.2]]},
+  hall:{name:'Entrance hall',floor:'g',x:1.75,y:5.3,yaw:-120,to:[['arrive',1.3,2.5],['studio',3.6,5.5],['cinema',2.75,11.6],['flounge',1.35,9.2,8,'up']]},
+  studio:{name:'Studio',floor:'g',x:4.25,y:6.2,yaw:-40,to:[['hall',2.6,5.7],['arrive',5.2,1.4],['baths',5.92,8.05]]},
+  cinema:{name:'Cinema and hobby room',floor:'g',x:4.45,y:11.7,yaw:150,to:[['hall',2.4,7.6],['baths',5.2,8.6],['laundry',7.5,10.5]]},
+  baths:{name:'Studio bathroom',floor:'g',x:5.9,y:8.75,yaw:-150,to:[['studio',5.92,8],['cinema',5.3,8.62]]},
+  laundry:{name:'Laundry and store',floor:'g',x:9.3,y:9.35,yaw:-95,to:[['cinema',7.72,10.5],['garage',8.45,7.8]]},
+  garage:{name:'Garage',floor:'g',x:9.4,y:4.2,yaw:-20,to:[['arrive',9.4,1.4],['laundry',8.45,7.7]]},
+  flounge:{name:'First-floor lounge',floor:'f',x:4.4,y:8.5,yaw:20,to:[['terrace',3.3,3.2],['mainbed',6.5,8.35],['bed2',5,11.05],['bed3',6.45,11.05],['lounge',1.9,9,14,'up'],['hall',2,9.7,-26,'down']]},
+  terrace:{name:'Front terrace',floor:'f',x:3.4,y:.5,yaw:10,to:[['flounge',3.1,3.2],['mainbed',8.4,3.2]]},
+  mainbed:{name:'Main bedroom',floor:'f',x:7.55,y:6.3,yaw:-25,to:[['flounge',6.5,8.3],['dressing',7.75,8.4],['terrace',8.4,3.2]]},
+  dressing:{name:'Dressing room',floor:'f',x:8.25,y:9.45,yaw:70,to:[['mainbed',7.75,8.3],['bathm',8.9,9.15]]},
+  bathm:{name:'Main bathroom',floor:'f',x:9.75,y:9.25,yaw:-150,to:[['dressing',8.8,9.1]]},
+  bed2:{name:'Bedroom 2',floor:'f',x:2.95,y:12.35,yaw:140,to:[['flounge',4.8,11.5],['bath2',4.4,12.75],['pool',2.2,15.5]]},
+  bath2:{name:'Bathroom 2',floor:'f',x:4.72,y:12.98,yaw:170,to:[['bed2',4.62,12]]},
+  bath3:{name:'Bathroom 3 and pool',floor:'f',x:6.38,y:14.72,yaw:-25,to:[['bed3',6.2,12.7],['pool',6.35,15.5]]},
+  bed3:{name:'Bedroom 3',floor:'f',x:8.55,y:12.35,yaw:-140,to:[['flounge',6.7,11.5],['bath3',6.95,12.75],['pool',9.3,15.5]]},
+  pool:{name:'Pool deck',floor:'f',x:7.3,y:18.3,yaw:180,to:[['bed2',2.2,15.4],['bed3',9.4,15.4],['bath3',6.35,15.4],['braai',-.7,19.6,2,'up']]},
+  lounge:{name:'Lounge',floor:'t',x:5.0,y:7.45,yaw:18,to:[['kitchen'],['balcony'],['braai',5.2,15.4],['wctop',2.3,14],['flounge',1.6,9.4,-20,'down']]},
+  wctop:{name:'Guest toilet',floor:'t',x:1.3,y:14,yaw:165,to:[['lounge',2.2,14]]},
+  kitchen:{name:'Kitchen',floor:'t',x:9.5,y:7.5,yaw:125,to:[['lounge'],['balcony'],['braai',9.4,15.4]]},
+  balcony:{name:'Sea balcony',floor:'t',x:8.6,y:1.35,yaw:15,to:[['lounge'],['kitchen']]},
+  braai:{name:'Braai terrace',floor:'t',x:6.4,y:17.3,yaw:-50,to:[['lounge',5,15.4],['kitchen',9.2,15.4],['pool',-.7,19.2,-12,'down']]}
+};
+const SIZES={arrive:1511090,balcony:1885735,bath2:1397030,bath3:1412466,bathm:1280109,baths:1418386,bed2:1518786,bed3:1510187,braai:1433795,cinema:1429438,dressing:1372606,flounge:1429924,garage:850385,hall:1489061,kitchen:1449960,laundry:1158865,lounge:1470193,mainbed:1516163,pool:1728240,studio:1413668,terrace:1864306,wctop:1323909};
+for(const k in SPOTS){SPOTS[k].img=k+'.jpg';SPOTS[k].size=SIZES[k]||1500000}
+const FLOORS={t:'Top',f:'First',g:'Ground'},LONG={t:'Top floor',f:'First floor',g:'Ground floor'};
+const EYE=1.5, $=i=>document.getElementById(i), R=Math.PI/180, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cv=$('view'), gl=cv.getContext('webgl',{antialias:false});
+let cur=null, yaw=158, pitch=-4, fov=80, vy=0, vp=0, dirty=true, busy=false, tex=null, loads={}, shown='g';
+if(!gl){$('ltxt').textContent='This browser cannot show the tour. Please try Safari or Chrome.';$('load').lastElementChild.hidden=true}
+else{
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+const pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}'));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D t;uniform vec2 k;uniform vec2 a;
+void main(){float c=cos(a.y),s=sin(a.y);vec3 d=vec3(v.x*k.x,v.y*k.y,1.);d=vec3(d.x,d.y*c+d.z*s,d.z*c-d.y*s);
+float az=atan(d.x,d.z)+a.x,el=atan(d.y,length(d.xz));gl_FragColor=vec4(texture2D(t,vec2(fract(az/6.2831853+.5),.5-el/3.14159265)).rgb,1.);}`));
+gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'p');gl.linkProgram(pr);gl.useProgram(pr);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+const uk=gl.getUniformLocation(pr,'k'),ua=gl.getUniformLocation(pr,'a');
+
+const scale=()=>{const w=innerWidth,h=innerHeight,t=Math.tan(fov*R/2);return w>h?[t,t*h/w]:[t*w/h,t]};
+const turn=(a)=>((a+540)%360+360)%360-180;
+
+async function fetchImg(id,show){
+  if(loads[id])return loads[id];
+  return loads[id]=(async()=>{
+    const s=SPOTS[id],r=await fetch(s.img);if(!r.ok)throw Error(r.status);
+    const rd=r.body.getReader(),parts=[];let n=0;
+    for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;s.got=n;if(waiting===id)$('bar').style.width=Math.min(100,100*n/s.size)+'%'}
+    s.blob=new Blob(parts,{type:'image/jpeg'});
+  })().catch(e=>{delete loads[id];throw e});
+}
+async function show(id){
+  const im=new Image();im.src=URL.createObjectURL(SPOTS[id].blob);await im.decode();
+  const mx=gl.getParameter(gl.MAX_TEXTURE_SIZE);let src=im;
+  if(im.width>mx){src=document.createElement('canvas');src.width=mx;src.height=mx/2;src.getContext('2d').drawImage(im,0,0,mx,mx/2)}
+  if(tex)gl.deleteTexture(tex);tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src);
+  for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);
+  URL.revokeObjectURL(im.src);
+}
+let waiting=null;
+const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+async function go(id,face){
+  if(busy||id===cur)return;busy=true;const from=cur;
+  $('veil').style.opacity=1;if(from){$('marks').hidden=true;await wait(330)}
+  if(!SPOTS[id].blob){waiting=id;$('ltxt').textContent='Loading the '+SPOTS[id].name.toLowerCase();$('bar').style.width=Math.min(100,100*(SPOTS[id].got||0)/SPOTS[id].size)+'%';$('load').hidden=false}
+  try{await fetchImg(id);await show(id)}catch(e){
+    waiting=null;busy=false;$('ltxt').textContent='The picture did not load. Check your connection and tap a spot on the plan.';
+    if(from){await wait(2500);$('load').hidden=true;$('veil').style.opacity=0;$('marks').hidden=false}return}
+  waiting=null;$('load').hidden=true;cur=id;shown=SPOTS[id].floor;$('where').textContent=LONG[shown];
+  if(face!=null)yaw=face;vy=vp=0;$('name').textContent=SPOTS[id].name;marks();plan();dirty=true;
+  $('marks').hidden=false;$('veil').style.opacity=0;busy=false;
+  if(!from){$('hint').hidden=false;setTimeout(hideHint,6000)}
+  for(const[k]of SPOTS[id].to){if(cur!==id)break;if(!SPOTS[k].blob)await fetchImg(k).catch(()=>{})}
+}
+const hideHint=()=>{$('hint').style.opacity=0};
+const head=(a,b)=>Math.atan2(-(b.x-a.x),-(b.y-a.y))/R;
+let ms=[];
+const ARROW={'':'M9 15V3M4 8l5-5 5 5',up:'M2 15h4v-4h4V7h4V3h3',down:'M2 3h4v4h4v4h4v4h3'};
+function marks(){
+  const c=SPOTS[cur];$('marks').textContent='';
+  ms=c.to.map(([k,px,py,el,st])=>{const s=SPOTS[k],b=document.createElement('button'),p={x:px??s.x,y:py??s.y};
+    b.innerHTML=`<i><svg viewBox="0 0 18 18" fill="none" stroke="#26343a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${ARROW[st||'']}"/></svg></i><span></span>`;
+    b.lastElementChild.textContent=(st?(st==='up'?'Up to ':'Down to ')+s.name.toLowerCase():s.name);const az=head(c,p),d=Math.hypot(p.x-c.x,p.y-c.y);
+    b.onclick=()=>{if(!moved)go(k,st||s.floor==='g'&&k==='arrive'?s.yaw:null)};$('marks').append(b);return{b,az,el:el??-Math.atan2(EYE*.55,Math.max(d,1.8))/R}});
+}
+const bx=(x,y,w,h,f,e='')=>`<rect x="${x}" y="${-(y+h)}" width="${w}" height="${h}" fill="${f}" ${e}/>`,WALL='stroke="#26343a" stroke-width=".3"',ln=d=>`<path d="${d}" fill="none" ${WALL}/>`;
+const DRAW={
+  g:{box:[-.5,-15.9,12.5,22.6],art:bx(0,-6.4,11.5,7.8,'#8aa377','rx=".3"')+bx(7.7,-6.4,3.6,7.6,'#a9a9a4')+bx(0,-1.6,7.5,3,'#d9d6cd')+bx(0,1.3,11.5,14.2,'#f3eee6',WALL)+bx(7.6,1.3,3.9,9.7,'#cfd3d2',WALL)+bx(.25,8.1,2.35,2.95,'#b9c2c5')+bx(5.25,8.1,2.35,1.9,'#dfe3e2',WALL)+ln('M3.1 -1.3V-4.2M3.1 -7.2V-8.1H7.6M7.6 -11H11.5M7.6 -11V-15.5')+ln('M7.6 -7.75H11.4')+bx(5.3,4.8,2.1,1.6,'#8fa3a4','rx=".2"')+bx(.6,12,3.8,1,'#8fa3a4','rx=".3"')},
+  f:{box:[-.5,-24.4,12.5,27.2],art:bx(0,-2,11.5,5,'#c79f78','rx=".3"')+bx(0,15.5,11.5,3.8,'#c79f78')+bx(5.4,19.3,6.1,4.7,'#d9d6cd')+bx(0,19.3,5.4,4.7,'#8aa377')+bx(6.6,20.6,3.5,2.2,'#4fb3bf')+bx(0,3,11.5,12.5,'#f3eee6',WALL)+bx(.25,8.1,2.35,2.95,'#b9c2c5')+bx(7,8.4,4.4,2.7,'#dfe3e2',WALL)+ln('M6 -3V-8.3H7M.2 -11.1H11.4M5.75 -11.1V-15.4M4 -15.4V-12.7H4.3M5.1 -12.7H5.84M6.5 -12.7H7.5V-15.4M8.85 -8.4V-8.7M8.85 -9.6V-11.1')+bx(8.9,6,1.9,2,'#8fa3a4','rx=".2"')+bx(.4,12.3,2,1.6,'#8fa3a4','rx=".2"')+bx(9.1,12.3,2,1.6,'#8fa3a4','rx=".2"')+bx(.9,6.6,3.2,.9,'#8fa3a4','rx=".3"')},
+  t:{box:[-.5,-19.6,12.5,20],art:bx(0,0,11.5,19.3,'#c79f78','rx=".3"')+bx(0,3,11.5,12.5,'#f3eee6',WALL)+bx(.25,8.1,2.35,2.95,'#b9c2c5')+bx(.2,13.3,2.1,2.2,'#dfe3e2',WALL)+bx(6.4,9,2.6,1.2,'#9c8468','rx=".1"')+bx(10.6,7.8,.7,7.4,'#9c8468')+bx(7.1,4.9,2.9,1.1,'#9c8468','rx=".1"')+bx(.9,6.4,3.4,1,'#8fa3a4','rx=".3"')+bx(3,12,2.8,.9,'#8fa3a4','rx=".3"')+bx(7.6,16.5,2.2,1,'#9c8468','rx=".1"')}
+};
+function plan(){
+  const c=SPOTS[cur],D=DRAW[shown],here=c.floor===shown;
+  $('plan').innerHTML=`<svg viewBox="${D.box.join(" ")}"${shown==="f"?` style="height:min(230px,34vh)"`:""} role="group" aria-label="${LONG[shown]} plan">${D.art}
+  ${here?'<path id="cone" d="M0 0L-2.3 -4A4.6 4.6 0 0 1 2.3 -4Z" fill="#ff8a3c" opacity=".6"/>':''}
+  ${Object.entries(SPOTS).filter(([,s])=>s.floor===shown).map(([k,s])=>`<g class="dot" data-k="${k}" tabindex="0" role="button" aria-label="${s.name}"><circle cx="${s.x}" cy="${-s.y}" r=".78" fill="${k===cur?'#e2601a':'#26343a'}" stroke="#fff" stroke-width=".3"/></g>`).join('')}</svg>
+  <div>${Object.entries(FLOORS).map(([k,n])=>`<button data-f="${k}" aria-pressed="${k===shown}">${n}</button>`).join('')}</div>`;
+  const v=$('plan').firstElementChild,to=k=>go(k,SPOTS[k].yaw);
+  v.onclick=e=>{const b=v.getBoundingClientRect(),u=D.box[3]/b.height,x=D.box[0]+D.box[2]/2+(e.clientX-b.left-b.width/2)*u,y=D.box[1]+(e.clientY-b.top)*u;
+    const n=Object.entries(SPOTS).filter(([,s])=>s.floor===shown).map(([k,s])=>[Math.hypot(s.x-x,-s.y-y),k]).sort((a,b)=>a[0]-b[0])[0];if(n[0]<3.4)to(n[1])};
+  v.querySelectorAll('.dot').forEach(g=>g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();to(g.dataset.k)}});
+  $('plan').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{shown=b.dataset.f;plan();$('plan').querySelector(`[data-f=${shown}]`).focus({preventScroll:true});dirty=true});
+  cone=$('cone');cp=[c.x,-c.y];
+}
+let cone=null,cp=[0,0];
+function draw(){
+  const q=Math.min(devicePixelRatio||1,2),w=Math.round(innerWidth*q),h=Math.round(innerHeight*q);
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
+  const[kx,ky]=scale();gl.uniform2f(uk,kx,ky);gl.uniform2f(ua,yaw*R,pitch*R);gl.drawArrays(gl.TRIANGLES,0,3);
+  const cs=Math.cos(pitch*R),sn=Math.sin(pitch*R);
+  for(const m of ms){const a=turn(m.az-yaw)*R,e=m.el*R,x=Math.sin(a)*Math.cos(e),y0=Math.sin(e),z0=Math.cos(a)*Math.cos(e),y=y0*cs-z0*sn,z=z0*cs+y0*sn;
+    const on=z>.15;m.b.style.visibility=on?'visible':'hidden';
+    if(on)m.b.style.transform=`translate(${(x/z/kx+1)/2*innerWidth}px,${(1-y/z/ky)/2*innerHeight}px) translate(-50%,-50%)`}
+  if(cone)cone.setAttribute('transform',`translate(${cp}) rotate(${yaw+180})`);
+}
+let anim=null;
+function tick(){
+  if(anim){const p=Math.min(1,(performance.now()-anim.t)/700),q=p*p*(3-2*p);yaw=anim.y+anim.d*q;pitch=anim.p+(-3-anim.p)*q;dirty=true;if(p===1)anim=null}
+  if(!pts.size&&(Math.abs(vy)>.02||Math.abs(vp)>.02)){yaw+=vy;pitch+=vp;vy*=.93;vp*=.93;dirty=true}
+  pitch=Math.max(-80,Math.min(80,pitch));
+  if(dirty&&cur){dirty=false;draw()}requestAnimationFrame(tick);
+}
+const pts=new Map();let moved=false,pd=0,sum=0;
+const down=e=>{if(!pts.size){moved=false;sum=0}pts.set(e.pointerId,[e.clientX,e.clientY]);vy=vp=0;anim=null;pd=0;cv.classList.add('drag')};
+const move=e=>{const o=pts.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];pts.set(e.pointerId,[e.clientX,e.clientY]);
+  sum+=Math.abs(dx)+Math.abs(dy);if(sum>8){moved=true;hideHint()}
+  if(pts.size===1){const g=fov/Math.max(innerWidth,innerHeight)*1.15;vy=-dx*g;vp=dy*g;yaw+=vy;pitch+=vp}
+  else if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoom(pd/d);pd=d}dirty=true};
+const up=e=>{pts.delete(e.pointerId);pd=0;if(!pts.size)cv.classList.remove('drag');if(calm)vy=vp=0};
+const zoom=f=>{fov=Math.max(35,Math.min(100,fov*f));dirty=true};
+for(const el of[cv,$('marks')])el.addEventListener('pointerdown',down);
+addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0012))},{passive:false});
+for(const t of['gesturestart','gesturechange'])addEventListener(t,e=>e.preventDefault());
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-6,0],ArrowRight:[6,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[e.key];if(k){e.preventDefault();yaw+=k[0];pitch+=k[1];dirty=true}else if(e.key==='+'||e.key==='=')zoom(.9);else if(e.key==='-')zoom(1.1)});
+$('hide').onclick=()=>{const h=$('plan').hidden=!$('plan').hidden;$('hide').textContent=h?'Show plan':'Hide plan';$('hide').setAttribute('aria-expanded',!h)};
+$('sea').onclick=()=>{vy=vp=0;anim={t:performance.now()-(calm?700:0),y:yaw,d:turn(-yaw),p:pitch}};
+addEventListener('resize',()=>dirty=true);
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();location.reload()});
+window.tour={go,look:(y,p)=>{yaw=y;pitch=p;dirty=true}};
+tick();go('arrive',SPOTS.arrive.yaw);
+}
+}
+</script></body></html>
