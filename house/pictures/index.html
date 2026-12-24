@@ -43,7 +43,8 @@ main h2{font-size:clamp(28px,4vw,36px);margin-bottom:18px}
 #plans .g button{grid-column:span 4}#plans .g button.big{grid-column:span 6}
 #plans .g img{aspect-ratio:3/4;object-fit:contain;background:#fff}#plans .g button.big img{aspect-ratio:3/2;height:auto}
 footer{padding:22px max(16px,calc(50vw - 600px)) 40px;font-size:15px}
-@media(max-width:700px){.g button,.g button.big,.g button.half,#plans .g button,#plans .g button.big{grid-column:span 12}.g button.big img{height:auto;aspect-ratio:3/2}#plans .g img{aspect-ratio:auto}#plans .g button.big img{aspect-ratio:auto}}
+#cutaways .g{align-items:end}.g button.cut{grid-column:span 6}.g button.cut img{aspect-ratio:4/5;object-fit:contain;background:#e9e4db}
+@media(max-width:700px){.g button.cut img{aspect-ratio:auto}.g button,.g button.cut,.g button.big,.g button.half,#plans .g button,#plans .g button.big{grid-column:span 12}.g button.big img{height:auto;aspect-ratio:3/2}#plans .g img{aspect-ratio:auto}#plans .g button.big img{aspect-ratio:auto}}
 </style>
 <main id="main"></main>
 <footer><p><a href="plans.pdf">Open all five plans as a PDF</a></p>Concept pictures, not final drawings. The sea, dune and road come from real photos and video; the neighbours and the hill are modelled from photos.</footer>
@@ -66,6 +67,7 @@ footer{padding:22px max(16px,calc(50vw - 600px)) 40px;font-size:15px}
 {
 // [section, [file name in img/, width, height, caption]]
 const DATA=[["Outside", [["street", 3024, 1730, "From the beach"], ["aerial", 2250, 1500, "From above, street side"], ["garden", 2250, 1500, "From the hill behind"], ["arrival", 1800, 1200, "Arriving at the front door"]]],
+["Cutaways", [["cut-all", 1480, 3600, "All floors above each other"], ["cut-ground", 2000, 2360, "Ground floor from above"], ["cut-first", 2000, 2191, "First floor and pool from above"], ["cut-top", 2000, 2271, "Top floor from above"]]],
 ["Ground floor", [["hall", 1800, 1200, "Entrance hall"], ["studio", 1800, 1200, "Studio"], ["studio-bath", 1600, 1067, "Studio bathroom"], ["cinema", 1800, 1200, "Cinema and gaming"], ["hobby", 1800, 1200, "Hobby and beach gear"], ["laundry", 1600, 1067, "Laundry and store"], ["garage", 1600, 1067, "Garage"]]],
 ["First floor", [["sea-lounge", 1800, 1200, "Sea lounge"], ["terrace", 1800, 1200, "Front terrace"], ["main-sea", 1800, 1200, "Main bedroom, towards the sea"], ["main-bed", 1800, 1200, "Main bedroom"], ["dressing", 1600, 1067, "Dressing room"], ["main-bath", 1600, 1067, "Main bathroom"], ["bed2", 1800, 1200, "Bedroom 2"], ["bath2", 1600, 1067, "Bathroom 2"], ["bed3", 1600, 1067, "Bedroom 3"], ["bath3", 1600, 1067, "Bathroom 3, also for the pool"]]],
 ["Pool", [["pool", 1800, 1200, "Deck and splash pool"], ["pool-door", 1600, 1067, "Door from the deck to bathroom 3"], ["rinse", 1600, 1067, "Rinse shower beside the deck"]]],
@@ -75,8 +77,8 @@ const $=i=>document.getElementById(i),id=t=>t.toLowerCase().replace(/ /g,'-'),al
 // full rows of 12: a wide picture first when the count needs it
 const cls=(n,i)=>{const r=n%3;return r===2&&i<2?'half':r===1&&(n===1||i<4)?'half':''};
 $('nav').innerHTML=DATA.map(([t])=>`<a href="#${id(t)}">${t}</a>`).join('');
-$('main').innerHTML=DATA.map(([t,l])=>`<section id="${id(t)}"><h2>${t}</h2><div class="g">${l.map(([f,w,h,c],i)=>`<button data-k="${k++}" class="${t==='Plans'?(i>2?'big':''):cls(l.length,i)}"><img src="img/${f}-s.jpg" srcset="img/${f}-s.jpg 900w,img/${f}.jpg ${Math.min(w,1800)}w" sizes="(max-width:700px) 100vw,${cls(l.length,i)==='big'?'800px':'600px'}" width="${w}" height="${h}" loading="lazy" alt="${c}"><span>${c}</span></button>`).join('')}</div></section>`).join('');
-$('strip').innerHTML=all.map(([f,w,h,c],i)=>`<figure data-i="${i}" class="${f.startsWith('plan')?'p':''}"><img data-src="img/${f}.jpg" width="${w}" height="${h}" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('');
+$('main').innerHTML=DATA.map(([t,l])=>`<section id="${id(t)}"><h2>${t}</h2><div class="g">${l.map(([f,w,h,c],i)=>`<button data-k="${k++}" class="${t==='Plans'?(i>2?'big':''):t==='Cutaways'?'cut':cls(l.length,i)}"><img src="img/${f}-s.jpg" srcset="img/${f}-s.jpg 900w,img/${f}.jpg ${Math.min(w,1800)}w" sizes="(max-width:700px) 100vw,${cls(l.length,i)==='big'?'800px':'600px'}" width="${w}" height="${h}" loading="lazy" alt="${c}"><span>${c}</span></button>`).join('')}</div></section>`).join('');
+$('strip').innerHTML=all.map(([f,w,h,c],i)=>`<figure data-i="${i}" class="${/^(plan|cut)/.test(f)?'p':''}"><img data-src="img/${f}.jpg" width="${w}" height="${h}" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('');
 const S=$('strip'),fig=[...S.children];let at=0;
 const load=i=>{for(const j of[i,i+1,i-1]){const m=fig[j]?.firstElementChild;if(m&&!m.src)m.src=m.dataset.src}};
 const jump=(i,b)=>{i=Math.max(0,Math.min(fig.length-1,i));load(i);S.scrollTo({left:i*S.clientWidth,behavior:b})};
