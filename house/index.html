@@ -28,7 +28,8 @@ header p{margin:2px 0 0;font-size:14px}
 #plan button[aria-pressed=true]{background:#fff;color:#26343a}
 @media(max-height:480px){#plan svg{height:120px}}
 #acts{display:grid;gap:8px;justify-items:start;position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));}
-#acts button{min-height:48px;padding:0 18px;border-radius:24px;background:var(--glass);font-weight:700}
+#acts a{display:flex;align-items:center;color:inherit;text-decoration:none}
+#acts button,#acts a{min-height:48px;padding:0 18px;border-radius:24px;background:var(--glass);font-weight:700}
 #load{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(280px,76vw);text-align:center}
 #load div{height:6px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:12px}
 #load b{display:block;height:100%;width:0;background:var(--sun)}
@@ -39,7 +40,7 @@ header p{margin:2px 0 0;font-size:14px}
 <div id="marks"></div>
 <div id="veil"></div>
 <header><h1 id="name">Front garden</h1><p id="where">Ground floor</p></header>
-<div id="acts"><button id="hide" aria-expanded="true" aria-controls="plan">Hide plan</button><button id="sea">Face the sea</button></div>
+<div id="acts"><a href="pictures/">Pictures and plans</a><button id="hide" aria-expanded="true" aria-controls="plan">Hide plan</button><button id="sea">Face the sea</button></div>
 <nav id="plan" aria-label="Floor plan"></nav>
 <div id="hint" hidden>Drag to look around</div>
 <div id="load" role="status"><span id="ltxt">Loading the front garden</span><div><b id="bar"></b></div></div>
