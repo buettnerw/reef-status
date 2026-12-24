@@ -90,8 +90,8 @@ def main():
             y -= 9.6
         ax.add_patch(FancyBboxPatch((4, 4), 92, y - 1, boxstyle="round,pad=0,rounding_size=2", fc="#fff8e7", ec="#d08a00", lw=1.6))
         import textwrap
-        ax.text(7, y - 4.5, "NOTE FOR TODAY", fontsize=8.5, weight="bold", color="#a8620b")
-        ax.text(7, y - 7.5, "\n".join(textwrap.wrap(NOTE, 95)), fontsize=9.2, color=INK, va="top", linespacing=1.5)
+        ax.text(7, y + .3, "NOTE FOR TODAY", fontsize=8.5, weight="bold", color="#a8620b")
+        ax.text(7, y - 1.2, "\n".join(textwrap.wrap(NOTE, 95)), fontsize=9.2, color=INK, va="top", linespacing=1.5)
         pdf.savefig(f); plt.close(f)
 
         # ---------------- page 2: trends with swatches ----------------
