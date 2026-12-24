@@ -40,7 +40,7 @@ header p{margin:2px 0 0;font-size:14px}
 <div id="marks"></div>
 <div id="veil"></div>
 <header><h1 id="name">Front garden</h1><p id="where">Ground floor</p></header>
-<div id="acts"><a href="pictures/">Pictures and plans</a><button id="hide" aria-expanded="true" aria-controls="plan">Hide plan</button><button id="sea">Face the sea</button></div>
+<div id="acts"><a href="3d/">3D model</a><a href="pictures/">Pictures and plans</a><button id="hide" aria-expanded="true" aria-controls="plan">Hide plan</button><button id="sea">Face the sea</button></div>
 <nav id="plan" aria-label="Floor plan"></nav>
 <div id="hint" hidden>Drag to look around</div>
 <div id="load" role="status"><span id="ltxt">Loading the front garden</span><div><b id="bar"></b></div></div>
@@ -194,7 +194,7 @@ $('sea').onclick=()=>{vy=vp=0;anim={t:performance.now()-(calm?700:0),y:yaw,d:tur
 addEventListener('resize',()=>dirty=true);
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();location.reload()});
 window.tour={go,look:(y,p)=>{yaw=y;pitch=p;dirty=true}};
-tick();go('arrive',SPOTS.arrive.yaw);
+const h0=location.hash.slice(1),s0=SPOTS[h0]?h0:'arrive';tick();go(s0,SPOTS[s0].yaw);
 }
 }
 </script></body></html>
