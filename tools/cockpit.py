@@ -17,9 +17,9 @@ from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.patches import FancyBboxPatch, Rectangle
 import matplotlib.dates as mdates
 
-NOTE = ("New lighter schedule from Mon 30 Nov: NO3 Mon/Wed/Sat (fixed 8 mL KNO3 daily, adjust on test days), "
-        "PO4 + KH Wed/Sat, Ca/Mg every 2nd Saturday, salinity at the water change, copper monthly. "
-        "Back to tight testing if anything leaves its target.")
+NOTE = ("Tested 23 Dec 09:00. NO3 is still 10: no KNO3 until it is back under 5. "
+        "KH is 8.6, down from 9.3 on 11 Dec: still in the green band but below the 9-10 aim, so retest soon. "
+        "Mg is back at 1350: stop the extra Mg dosing. Ca is 400, up from 390. RODI TDS is 1: watch the DI resin.")
 
 # key, name, unit, target lo/hi, warning lo/hi, decimals, retest every n days, kit, swatches [(value, colour)]
 P = [
