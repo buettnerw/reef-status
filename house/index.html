@@ -73,7 +73,7 @@ const SPOTS={
   balcony:{name:'Sea balcony',floor:'t',x:8.6,y:1.35,yaw:15,to:[['lounge'],['kitchen']]},
   braai:{name:'Braai terrace',floor:'t',x:6.4,y:17.3,yaw:-50,to:[['lounge',5,15.4],['kitchen',9.2,15.4],['pool',-.7,19.2,-12,'down']]}
 };
-const SIZES={arrive:1511090,balcony:1885735,bath2:1397030,bath3:1412466,bathm:1280109,baths:1418386,bed2:1518786,bed3:1510187,braai:1433795,cinema:1429438,dressing:1372606,flounge:1429924,garage:850385,hall:1489061,kitchen:1449960,laundry:1158865,lounge:1470193,mainbed:1516163,pool:1728240,studio:1413668,terrace:1864306,wctop:1323909};
+const SIZES={arrive:1511090,balcony:1885735,bath2:1397030,bath3:1412466,bathm:1280109,baths:1418386,bed2:1247577,bed3:1510187,braai:1187177,cinema:1429438,dressing:1372606,flounge:1429924,garage:850385,hall:1489061,kitchen:1449960,laundry:1158865,lounge:1470193,mainbed:1516163,pool:1420090,studio:1413668,terrace:1864306,wctop:1323909};
 for(const k in SPOTS){SPOTS[k].img=k+'.jpg';SPOTS[k].size=SIZES[k]||1500000}
 const FLOORS={t:'Top',f:'First',g:'Ground'},LONG={t:'Top floor',f:'First floor',g:'Ground floor'};
 const EYE=1.5, $=i=>document.getElementById(i), R=Math.PI/180, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
