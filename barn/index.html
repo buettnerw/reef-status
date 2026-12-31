@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>White barn house</title>
-<meta name="claude:search" content="A page about a concept beach house of white barns that is built in three stages. It shows how the house grows, large pictures that open full screen, cutaway views and floor plans per stage, and links to a 3D model and a PDF. Also called a house portfolio or render gallery.">
+<meta name="claude:search" content="A page about a concept beach house of white barns that is built in three stages. It shows how the house grows, a short film of stage 1, large pictures that open full screen, cutaway views and floor plans per stage, and links to a 3D model and a PDF. Also called a house portfolio or render gallery.">
 <meta name="robots" content="noindex,nofollow,noimageindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
@@ -62,8 +62,10 @@ footer{padding:22px max(16px,calc(50vw - 600px)) 40px;font-size:15px}
 .st{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 18px}.st img{display:block;width:100%;height:auto;border-radius:6px}
 .st h3{font-size:20px;font-weight:800;line-height:1.2;margin:14px 0 0}.st h3 b{display:inline-block;background:var(--k);color:#fff;border-radius:6px;padding:3px 10px;margin-right:6px;font-size:16px}
 .st p{margin:8px 0 0;max-width:46ch}.st .m{font-weight:800;font-size:19px}
+#videos .one{display:block;max-width:960px}
 </style>
 <main><section id="stages"><h2>How the house grows</h2><div class="st"><article style="--k:#1565a8"><img src="img/grow-1.jpg" srcset="img/grow-1-s.jpg 900w,img/grow-1.jpg 1500w" sizes="(max-width:700px) 100vw,400px" width="1500" height="1000" alt="Stage 1: the new part is coloured"><h3><b>Stage 1</b> The tall barn</h3><p class="m">150 m²</p><p>A complete house to start with: living room on top with the sea view, 2 bedrooms, a family room with bunks for 4, 2 bathrooms, a washing cupboard, an outside shower, a garden deck and parking for 2 cars.</p></article><article style="--k:#c2571a"><img src="img/grow-2.jpg" srcset="img/grow-2-s.jpg 900w,img/grow-2.jpg 1500w" sizes="(max-width:700px) 100vw,400px" width="1500" height="1000" alt="Stage 2: the new part is coloured"><h3><b>Stage 2</b> Suite and garage</h3><p class="m">+ 44 m², 194 m² in total</p><p>Built on top of the parking: a suite facing the sea, a garage, laundry and store below it, and a 50 m² roof terrace next to the living room.</p></article><article style="--k:#7a3b8f"><img src="img/grow-3.jpg" srcset="img/grow-3-s.jpg 900w,img/grow-3.jpg 1500w" sizes="(max-width:700px) 100vw,400px" width="1500" height="1000" alt="Stage 3: the new part is coloured"><h3><b>Stage 3</b> The garden barn</h3><p class="m">+ 51 m², 245 m² in total</p><p>Built in the garden: the big table and braai, a guest room, a glass hall that joins it all, and a sheltered court with a splash pool.</p></article></div><p class="lead">The colour shows what is new in each stage. Each stage is a complete house, so building can stop for a few years or for good. The garage and terraces are not counted in the m².</p></section>
+<section id="videos"><h2>Film of stage 1</h2><div class="v one"><figure><video controls playsinline preload="none" poster="video/stage-1.jpg" width="1280" height="720" src="video/stage-1.mp4" aria-label="Film of stage 1: from the beach, around the house, then through the rooms up to the sea view"></video><figcaption>From the beach, around the house and through the rooms up to the sea view. One minute, no sound.</figcaption></figure></div></section>
 <section id="model"><h2>3D model</h2><a class="card" href="3d/"><img src="img/cut-stages.jpg" width="1800" height="1578" loading="lazy" alt="The three stages pulled apart, each in its own colour"><b class="go">Turn the 3D model</b></a><p class="lead">Turn it, pull it apart, look into every floor, switch the stages on and off and colour the walls by stage.</p></section>
 <section id="pictures"><h2>Pictures</h2><div id="pics"></div></section>
 <div id="rest"></div></main>
@@ -97,7 +99,7 @@ const DATA=[["Outside", [["finished-beach", 1800, 1041, "The finished house, fro
 const $=i=>document.getElementById(i),id=t=>t.toLowerCase().replace(/[ ,]+/g,'-'),all=DATA.flatMap(d=>d[1]);let k=0;
 // full rows of 12: a wide picture first when the count needs it
 const cls=(n,i)=>{const r=n%3;return r===2&&i<2?'half':r===1&&(n===1||i<4)?'half':''};
-$('nav').innerHTML=[['stages','Stages'],['model','3D model'],['pictures','Pictures'],['cutaways','Cutaways'],['plans','Plans']].map(([i,t])=>`<a href="#${i}">${t}</a>`).join('');
+$('nav').innerHTML=[['stages','Stages'],['videos','Film'],['model','3D model'],['pictures','Pictures'],['cutaways','Cutaways'],['plans','Plans']].map(([i,t])=>`<a href="#${i}">${t}</a>`).join('');
 const grid=(t,l)=>`<div class="g">${l.map(([f,w,h,c],i)=>`<button data-k="${k++}" class="${t==='Plans'?'':t==='Cutaways'?'cut':cls(l.length,i)}"><img src="img/${f}-s.jpg" srcset="img/${f}-s.jpg 900w,img/${f}.jpg ${Math.min(w,1800)}w" sizes="(max-width:700px) 100vw,600px" width="${w}" height="${h}" loading="lazy" alt="${c}"><span>${c}</span></button>`).join('')}</div>`;
 $('pics').innerHTML=DATA.slice(0,-2).map(([t,l])=>`<div id="${id(t)}"><h3>${t}</h3>${grid(t,l)}</div>`).join('');
 $('rest').innerHTML=DATA.slice(-2).map(([t,l])=>`<section id="${id(t)}"><h2>${t}</h2>${grid(t,l)}</section>`).join('');
