@@ -30,7 +30,7 @@ Data: `series` (recent tests, filled by `sync_series.py`) and `dose.kno3` (last 
 - `sphere/index.html` – 3D Reef Planet (tests as mountain ranges above a glass sea, all tests since 19 Oct). Live at https://buettnerw.github.io/reef-status/sphere/
 
 ## House concepts
-- `barn/index.html` – white barn house in three stages: pictures, cutaways, plans, PDF. 3D model in `barn/3d/`. Live at https://buettnerw.github.io/reef-status/barn/
+- `beach-house/index.html` – beach house in three stages: pictures, cutaways, plans, PDF. 3D model in `beach-house/3d/`. Live at https://buettnerw.github.io/reef-status/beach-house/
 
 ## Tools
 - `tools/series.py` – test history (one line per test time); `parse()` returns it per parameter.
