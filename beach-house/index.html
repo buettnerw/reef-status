@@ -28,7 +28,7 @@ nav a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 12px;t
 nav a.on{background:var(--deep);color:#fff}
 .top .gos{margin:0;max-width:none;display:flex;flex-wrap:wrap;gap:10px}.two{background:#fff}
 </style>
-<header class="top"><img src="img/head.jpg" alt="The beach house between its neighbours" width="1200" height="800">
+<header class="top"><img src="img/head.jpg" alt="The beach house between its neighbours" width="1800" height="1041">
 <div><section><h1>Beach house</h1><p>White walls and wood, built in three stages: 165, then 209, then 257 m².</p></section><p class="gos"></p></div></header>
 <nav id="nav" aria-label="Sections"></nav>
 <style>
@@ -64,9 +64,9 @@ footer{padding:22px max(16px,calc(50vw - 600px)) 40px;font-size:15px}
 .st p{margin:8px 0 0;max-width:46ch}.st .m{font-weight:800;font-size:19px}
 #videos .films{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}#videos .films video{width:100%;height:auto}
 </style>
-<main><section id="stages"><p style="background:#fff3d6;color:#4a3608;border-radius:8px;padding:12px 16px;margin:0 0 22px;font-weight:600;max-width:72ch">The house has just been improved, so this page is being updated. New pictures, plans, the 3D model and the films appear here as soon as they are ready.</p><h2>How the house grows</h2><div class="st"><article style="--k:#1565a8"><h3><b>Stage 1</b> The main house</h3><p class="m">165 m²</p><p>A complete house to start with: living room on top with the sea view, 2 bedrooms, a family room with a sleeper couch, 2 bathrooms, a washer and dryer, an outside shower, a garden deck and parking for 2 cars.</p></article><article style="--k:#c2571a"><h3><b>Stage 2</b> Suite and garage</h3><p class="m">+ 44 m², 209 m² in total</p><p>Built on top of the parking: a suite facing the sea, a garage, laundry and store below it, and a 50 m² roof terrace next to the living room.</p></article><article style="--k:#7a3b8f"><h3><b>Stage 3</b> The garden house</h3><p class="m">+ 48 m², 257 m² in total</p><p>Built in the garden: the big table and braai, a guest room, a glass link that joins it all, and a sheltered court with a splash pool.</p></article></div><p class="lead">Each stage is a complete house, so building can stop for a few years or for good. The garage and terraces are not counted in the m².</p></section>
+<main><section id="stages"><p style="background:#fff3d6;color:#4a3608;border-radius:8px;padding:12px 16px;margin:0 0 22px;font-weight:600;max-width:72ch">The house has just been improved, so this page is being updated. New pictures, plans, the 3D model and the films appear here as soon as they are ready.</p><h2>How the house grows</h2><div class="st"><article style="--k:#1565a8"><img src="img/grow-1.jpg" srcset="img/grow-1-s.jpg 900w,img/grow-1.jpg 1500w" sizes="(max-width:700px) 100vw,400px" width="1500" height="1000" alt="Stage 1: the new part is coloured"><h3><b>Stage 1</b> The main house</h3><p class="m">165 m²</p><p>A complete house to start with: living room on top with the sea view, 2 bedrooms, a family room with a sleeper couch, 2 bathrooms, a washer and dryer, an outside shower, a beach store, a garden deck and parking for 2 cars.</p></article><article style="--k:#c2571a"><img src="img/grow-2.jpg" srcset="img/grow-2-s.jpg 900w,img/grow-2.jpg 1500w" sizes="(max-width:700px) 100vw,400px" width="1500" height="1000" alt="Stage 2: the new part is coloured"><h3><b>Stage 2</b> Suite and garage</h3><p class="m">+ 44 m², 209 m² in total</p><p>Built on top of the parking: a suite facing the sea with its own bathroom and bathtub, a garage, laundry and store below it, and a 50 m² roof terrace next to the living room, with a white slatted roof over the table.</p></article><article style="--k:#7a3b8f"><img src="img/grow-3.jpg" srcset="img/grow-3-s.jpg 900w,img/grow-3.jpg 1500w" sizes="(max-width:700px) 100vw,400px" width="1500" height="1000" alt="Stage 3: the new part is coloured"><h3><b>Stage 3</b> The garden house</h3><p class="m">+ 48 m², 257 m² in total</p><p>Built in the garden: the big table and braai, a guest room, a glass link that joins it all, and a sheltered court with a splash pool.</p></article></div><p class="lead">The colour shows what is new in each stage. Each stage is a complete house, so building can stop for a few years or for good. The garage and terraces are not counted in the m².</p></section>
 
-<section id="pictures" hidden><h2>Pictures</h2><div id="pics"></div></section>
+<section id="pictures"><h2>Pictures</h2><div id="pics"></div></section>
 <div id="rest"></div></main>
 <footer>Concept pictures, not final drawings. Heights, slope and building rules still have to be confirmed. The sea, beach and road come from real photos; the neighbours are modelled from photos.</footer>
 <style>
@@ -87,11 +87,13 @@ footer{padding:22px max(16px,calc(50vw - 600px)) 40px;font-size:15px}
 <script>
 {
 // [section, [file name in img/, width, height, caption]]
-const DATA=[];
+const DATA=[["Outside", [["finished-beach", 1800, 1041, "The finished house, from the beach"], ["stage-1-beach", 1800, 1041, "Stage 1 only, from the beach"]]],
+["Living room on top", [["living", 1500, 1000, "Living room and sea view"], ["living-midday", 1500, 1000, "Midday: fish shadows on the rug"], ["ceiling", 1500, 1000, "White ribs, a skylight and a shoal of fish"]]],
+["Plans", [["plan-1", 728, 918, "Stage 1, ground floor"], ["plan-2", 710, 725, "Stage 1, middle floor"], ["plan-3", 666, 590, "Stage 1, top floor"], ["plan-4", 711, 918, "Stage 2, ground floor"], ["plan-5", 710, 725, "Stage 2, middle floor"], ["plan-6", 663, 590, "Stage 2, top floor"], ["plan-7", 711, 977, "Stage 3, middle floor"]]]];
 const $=i=>document.getElementById(i),id=t=>t.toLowerCase().replace(/[ ,]+/g,'-'),all=DATA.flatMap(d=>d[1]);let k=0;
 // full rows of 12: a wide picture first when the count needs it
 const cls=(n,i)=>{const r=n%3;return r===2&&i<2?'half':r===1&&(n===1||i<4)?'half':''};
-$('nav').innerHTML=[['stages','Stages']].map(([i,t])=>`<a href="#${i}">${t}</a>`).join('');
+$('nav').innerHTML=[['stages','Stages'],['pictures','Pictures'],['plans','Plans']].map(([i,t])=>`<a href="#${i}">${t}</a>`).join('');
 const grid=(t,l)=>`<div class="g">${l.map(([f,w,h,c],i)=>`<button data-k="${k++}" class="${t==='Plans'?'':t==='Cutaways'?'cut':cls(l.length,i)}"><img src="img/${f}-s.jpg" srcset="img/${f}-s.jpg 900w,img/${f}.jpg ${Math.min(w,1800)}w" sizes="(max-width:700px) 100vw,600px" width="${w}" height="${h}" loading="lazy" alt="${c}"><span>${c}</span></button>`).join('')}</div>`;
 $('pics').innerHTML=DATA.slice(0,-2).map(([t,l])=>`<div id="${id(t)}"><h3>${t}</h3>${grid(t,l)}</div>`).join('');
 $('rest').innerHTML=DATA.slice(-2).map(([t,l])=>`<section id="${id(t)}"><h2>${t}</h2>${grid(t,l)}</section>`).join('');
